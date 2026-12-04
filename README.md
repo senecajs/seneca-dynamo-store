@@ -85,6 +85,9 @@ npm test               # devDependency seneca@^4.0.0
 npm run services:down
 ```
 
+The tests run on the Node.js test runner (`node --test`) with
+`node:assert/strict`; `.nvmrc` selects Node.js 24. `npm test` fails
+below 50% line coverage.
 Details: [Run the tests locally](docs/how-to/run-tests-locally.md).
 CI workflow changes are delivered as patches in [.patches](.patches/README.md).
 
