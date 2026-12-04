@@ -22,6 +22,13 @@ version.
   with `await seneca.ready()`, and were run on Seneca 4.0.0 against
   DynamoDB Local 3.3.1. Removed the development dependencies
   `seneca-entity`, `seneca-store-test` and `seneca-promisify`.
+* Tests run on the Node.js test runner (`node --test`) with
+  `node:assert/strict`. `@hapi/lab` and `@hapi/code` are removed from
+  the development dependencies, with the `test-msgs` script, whose test
+  file does not exist. The 70 tests are the same; the tests at the top
+  level of the file come first, as lab ran them. `npm test` keeps the
+  50% line coverage threshold. The repository has an `.nvmrc` that
+  selects Node.js 24.
 * README and docs: install `seneca@^4` and `@seneca/entity`, no
   `seneca-promisify`, Node.js 24 (trap T18).
 * `files` lists `CHANGES.md` instead of `dynamo-store-docs.js` and

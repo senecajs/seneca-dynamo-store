@@ -48,4 +48,6 @@ SENECA_DYNAMO_ENDPOINT=http://localhost:8000 npm test
 ```
 
 Other scripts: `npm run test-list-tables`, `npm run test-delete-db`
-(deletes every table on the endpoint), `npm run test-some -- <grep>`.
+(deletes every table on the endpoint), and
+`npm run test-some --pattern='<regexp>'`, which runs the tests whose
+names match.
