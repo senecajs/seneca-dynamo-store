@@ -484,7 +484,10 @@ describe('comparison-query', () => {
     qop = { ip3: 'AA', is2: { lte$: 1 } }
     list = await si.entity('query02').list$(qop)
     // console.log('LIST: ', list)
-    Assert.deepEqual(list.map((ent) => ent.is2), [0, 0, 0, 1])
+    Assert.deepEqual(
+      list.map((ent) => ent.is2),
+      [0, 0, 0, 1],
+    )
 
     qop = { d: { eq$: 10 } }
     list = await si.entity('query02').list$(qop)
@@ -502,7 +505,10 @@ describe('comparison-query', () => {
     qop = { d: { gte$: 10 }, ip3: 'BB', is2: { lte$: 3 }, sort$: { is2: 1 } }
     list = await si.entity('query02').list$(qop)
     // console.log('LIST: ', list)
-    Assert.deepEqual(list.map((ent) => ent.is2), [0, 1, 2, 3])
+    Assert.deepEqual(
+      list.map((ent) => ent.is2),
+      [0, 1, 2, 3],
+    )
 
     // table key.sort
     qop = {
@@ -514,7 +520,10 @@ describe('comparison-query', () => {
     }
     list = await si.entity('query02').list$(qop)
     // console.log(list)
-    Assert.deepEqual(list.map((item) => item.sk1), ['a', 'a', 'b', 'c', 'c'])
+    Assert.deepEqual(
+      list.map((item) => item.sk1),
+      ['a', 'a', 'b', 'c', 'c'],
+    )
 
     // table.key.sort and hashKey
     qop = {
@@ -531,7 +540,10 @@ describe('comparison-query', () => {
     qop = { d: { gte$: 10 }, ip3: 'BB', is2: { gte$: 0 }, sort$: { is2: -1 } }
     list = await si.entity('query02').list$(qop)
     // console.log('LIST: ', list)
-    Assert.deepEqual(list.map((ent) => ent.is2), [3, 2, 1, 0])
+    Assert.deepEqual(
+      list.map((ent) => ent.is2),
+      [3, 2, 1, 0],
+    )
   })
 
   test('more complicated tests', async () => {
@@ -545,12 +557,18 @@ describe('comparison-query', () => {
     }
     list = await si.entity('query02').list$(qop)
     // console.log("LIST: ", list)
-    Assert.deepEqual(list.map((ent) => ent.d), [11, 12])
+    Assert.deepEqual(
+      list.map((ent) => ent.d),
+      [11, 12],
+    )
 
     qop = { sk1: { gt$: 'a', lt$: 'c' } }
     list = await si.entity('query02').list$(qop)
     // console.log('LIST: ', list)
-    Assert.deepEqual(list.map((ent) => ent.sk1), ['b'])
+    Assert.deepEqual(
+      list.map((ent) => ent.sk1),
+      ['b'],
+    )
 
     list = await si
       .entity('query02')
@@ -625,9 +643,12 @@ describe('simple-sort', () => {
     }
     list = await si.entity('query03').list$()
 
-    Assert.deepEqual(list.map((ent) => ent.t_c).sort(), Array(9)
+    Assert.deepEqual(
+      list.map((ent) => ent.t_c).sort(),
+      Array(9)
         .fill(0)
-        .map((v, i) => i + 10))
+        .map((v, i) => i + 10),
+    )
 
     // special case: see query04
     // id = :hashkey and sortkeyn = :rangeKey
@@ -636,26 +657,38 @@ describe('simple-sort', () => {
 
   test('sort-with-index-table', async () => {
     list = await si.entity('query03').list$({ kind: '1', sort$: { t_c: 1 } })
-    Assert.deepEqual(list.map((ent) => ent.t_c), Array(9)
+    Assert.deepEqual(
+      list.map((ent) => ent.t_c),
+      Array(9)
         .fill(0)
-        .map((v, i) => i + 10))
+        .map((v, i) => i + 10),
+    )
 
     list = await si.entity('query03').list$({ kind: '1', sort$: { t_c: -1 } })
-    Assert.deepEqual(list.map((ent) => ent.t_c), Array(9)
+    Assert.deepEqual(
+      list.map((ent) => ent.t_c),
+      Array(9)
         .fill(0)
-        .map((v, i) => 18 - i))
+        .map((v, i) => 18 - i),
+    )
 
     list = await si.entity('query03').list$({ kind: '1', sort$: { when: -1 } })
 
-    Assert.deepEqual(list.map((ent) => ent.when), Array(9)
+    Assert.deepEqual(
+      list.map((ent) => ent.when),
+      Array(9)
         .fill(0)
-        .map((v, i) => 8 - i))
+        .map((v, i) => 8 - i),
+    )
 
     list = await si.entity('query03').list$({ kind: '1', sort$: { when: 1 } })
 
-    Assert.deepEqual(list.map((ent) => ent.when), Array(9)
+    Assert.deepEqual(
+      list.map((ent) => ent.when),
+      Array(9)
         .fill(0)
-        .map((v, i) => i))
+        .map((v, i) => i),
+    )
   })
 })
 
@@ -829,8 +862,15 @@ const testrun = {
     Assert.partialDeepStrictEqual(foo0d, { i: 0, m: m0, s: 's0', b: true })
     Assert.deepEqual(foo0d.o, { x: 1, y: null })
     Assert.deepEqual(foo0d.a, [2, null])
-    Assert.deepEqual(foo0d.oc, { y: 3, z: { q: 4, u: ['a', 'b'], v: [{ w: 5 }] } })
-    Assert.deepEqual(foo0d.ac, [{ x: 6, y: 7 }, { x: 8, z: 9 }, { u: [{ a: 1 }] }])
+    Assert.deepEqual(foo0d.oc, {
+      y: 3,
+      z: { q: 4, u: ['a', 'b'], v: [{ w: 5 }] },
+    })
+    Assert.deepEqual(foo0d.ac, [
+      { x: 6, y: 7 },
+      { x: 8, z: 9 },
+      { u: [{ a: 1 }] },
+    ])
     Assert.deepEqual(Object.keys(foo0.data$(false)).sort(), [
       'a',
       'ac',
