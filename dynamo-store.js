@@ -248,8 +248,10 @@ function make_intern() {
           if (!update || !merge) {
             const req = {
               TableName: ti.name,
-              ConditionExpression: 'attribute_not_exists(id)',
               Item: marshall(data, ctx.options.marshall),
+            }
+            if (!update) {
+              req.ConditionExpression = 'attribute_not_exists(id)'
             }
 
             // console.log('PUT', msg)
