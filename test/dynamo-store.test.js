@@ -83,6 +83,23 @@ test('no-dups', async () => {
   Assert.equal(list.length, 1)
 })
 
+test('merge: false replaces an existing item', async () => {
+  const si = make_seneca({ plugin: { merge: false } })
+  await si.ready()
+  const item = await si.entity('uniq01').save$({ x: 1, y: 2 })
+
+  try {
+    delete item.y
+    item.x = 3
+    await item.save$()
+    const saved = await si.entity('uniq01').load$(item.id)
+    Assert.equal(saved.x, 3)
+    Assert.equal(saved.y, undefined)
+  } finally {
+    await item.remove$()
+  }
+})
+
 test('injection-fails', async () => {
   const si = make_seneca({
     plugin: {
