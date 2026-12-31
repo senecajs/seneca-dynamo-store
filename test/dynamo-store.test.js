@@ -323,6 +323,14 @@ describe('special-query', () => {
     ])
   })
 
+  test('array matches on index keys', async () => {
+    const byPartition = await si.entity('query01').list$({ ip0: ['A', 'B'] })
+    Assert.deepEqual(byPartition.map((ent) => ent.id).sort(), ['q0', 'q1', 'q2'])
+
+    const bySort = await si.entity('query01').list$({ ip1: 'AA', is1: [1, 2] })
+    Assert.deepEqual(bySort.map((ent) => ent.id).sort(), ['q3', 'q4'])
+  })
+
   test('query', async () => {
     let q = { id: 'q0', sk0: 'a' }
     list = await si.entity('query01').list$(q)

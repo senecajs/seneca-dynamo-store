@@ -770,6 +770,10 @@ function make_intern() {
           // console.log(pk, indexdefkey.sort, fq, q, indexsort)
 
           if (null != pk && null != fq[pk] && indexsort) {
+            // Keep OR matches in the filter expression.
+            let sk = indexdefkey.sort
+            if (isarr(fq[pk]) || (null != sk && isarr(fq[sk]))) continue
+
             let attr_pfix = 'pk' // attribute postfix
             let attr_name = '' + pk + attr_pfix
 
@@ -797,7 +801,6 @@ function make_intern() {
 
             delete fq[pk]
 
-            let sk = indexdefkey.sort
             if (null != sk && null != fq[sk]) {
               let attr_pfix = 'sk' // attribute postfix
               let attr_name = '' + sk + attr_pfix
