@@ -769,7 +769,13 @@ function make_intern() {
 
           // console.log(pk, indexdefkey.sort, fq, q, indexsort)
 
-          if (null != pk && null != fq[pk] && indexsort) {
+          // DynamoDB Query key conditions do not support OR values. Keep
+          // array-valued keys on the Scan path, where the filter builder
+          // expands them into an OR expression.
+          const arrayKey =
+            Array.isArray(fq[pk]) ||
+            (null != indexdefkey.sort && Array.isArray(fq[indexdefkey.sort]))
+          if (null != pk && null != fq[pk] && indexsort && !arrayKey) {
             let attr_pfix = 'pk' // attribute postfix
             let attr_name = '' + pk + attr_pfix
 
